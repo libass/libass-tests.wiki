@@ -17,9 +17,9 @@ Take a look at the <a href="https://github.com/libass/libass/issues?q=is%3Aissue
 If you are seeing a difference not yet reported, please consider doing so.
 
 ## Deliberate
-These incompatabilities are deliberate and won't be changed in libass. Though an incompatability emulating VSFilter here will likely do more harm than good.  
-**If** libass gets a way to emulate VSFilter on this in the future, the behaviour will be guarded behind some header or similar and require explicit enabling.
-So you can rely on the current behaviour of libass to remain the default *(still an incompatibility, so keep it in mind when writing portable scripts)*
+These incompatabilities are deliberate and won't be changed in libass. Although an incompatability, emulating VSFilter will likely do more harm than good in these cases.  
+**In case** libass does get a way to emulate VSFilter on this in the future after all, the behaviour will be guarded behind some header or similar and require explicit enabling.
+So you can rely on the current behaviour of libass to remain the default *(it's still an incompatibility, so keep it in mind when writing portable scripts)*
 
 <dl>
  <dt>VSFilter parses some HTML tags</dt>
