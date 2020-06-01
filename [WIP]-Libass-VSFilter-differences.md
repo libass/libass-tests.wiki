@@ -9,10 +9,11 @@ A few of them deliberate, some are result of
 others just very low priority<sup name="f1">[1](#ft1)</sup>
 and sometimes even the VSFilter variants are not doing the same thing.
 
-Other differences not listed here on this page, and that are not related to
-<a href="https://github.com/libass/libass/wiki/Libass'-ASS-Extensions">libass' ASS extensions</a>
+Other differences not listed here on this page, and which are not related to
+<a href="https://github.com/libass/libass/wiki/Libass'-ASS-Extensions">libass' ASS extensions</a>,
 are likely a bug and should be fixed eventually.
-Take a look at the <a href="https://github.com/libass/libass/issues?q=is%3Aissue+is%3Aopen+label%3Acompatibility">issue tracker</a>, if it has not already been reported and please consider doing so.
+Take a look at the <a href="https://github.com/libass/libass/issues?q=is%3Aissue+is%3Aopen+label%3Acompatibility">issue tracker</a> to get a list of them.
+If you are seeing a difference not yet reported, please consider doing so.
 
 ## Deliberate
 <dl>
