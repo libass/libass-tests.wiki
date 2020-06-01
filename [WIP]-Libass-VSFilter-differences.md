@@ -23,7 +23,12 @@ So you can rely on the current behaviour of libass to remain the default *(it's 
 
 <dl>
  <dt>VSFilter parses some HTML tags</dt>
-  <dd>libass will not</dd>
+  <dd>
+     libass will not
+     <a href="https://code.google.com/archive/p/libass/issues/18">
+       [old src]
+     </a>
+  </dd>
  <dt>Borderwidth and transforms</dt>
   <dd>
      VSFilter's border widths are unaffected by transforms.
