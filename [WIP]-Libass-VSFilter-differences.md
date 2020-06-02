@@ -114,8 +114,9 @@ There's also the `Collision` header, that's being parsed by VSFilter
 and  
 VSFilter supports a `4.00++` Script Version, not supported by libass,
 see: `"$Guliverkli2"/src/subtitels/STS.cpp:1367`  
-which seems to add a separate `margin_bottom` and some `relativeTo` property
-to the Style. (Not sure what `relativeTo` is supposed to do)
+which seems to add a separate `margin_bottom` property to Style and Event lines
+and also some `relativeTo` property to the Style lines.
+(Not sure what `relativeTo` is supposed to do)
 
 
 
