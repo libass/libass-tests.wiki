@@ -110,7 +110,7 @@ These incompatibilities are low priority and thus unlikely to change, but they *
 **[RFC]:**
 There's also the `Collision` header, that's being parsed by VSFilter
 `"$Guliverkli2"/src/subtitels/STS.cpp:1369`
-(but apparently doesn't do anything? ``)  
+(but apparently doesn't do anything `src/subtitles/RTS.cpp:1131`? so not a libass-VSFilter incompatibilty after all ... )  
 and  
 VSFilter supports a `4.00++` Script Version, not supported by libass,
 see: `"$Guliverkli2"/src/subtitels/STS.cpp:1367`  
