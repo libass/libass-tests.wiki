@@ -60,20 +60,20 @@ So you can rely on the current behaviour of libass to remain the default *(it's 
   </dd>
   <dt style=""><s>VSFilter's shadow rotation shenanigans</s></dt>
    <dd>
-      I really wish this would also be listed here
+      I wish this would also be listed here,
       <sup name="f2"><a href="#ft2">[2]</a></sup> ,
-      but that's probably not happening ´-.- <br/>
+      but that's probably not happening <br/>
       (<a href="https://github.com/libass/libass/issues/141">[src]</a>)
    </dd>
 </dl>
     
 
-**[RFC]:** Furthermore
+**[RFC]:** Furthermore 
 <a href="https://code.google.com/archive/p/libass/wikis/IssuesAndDifferences.wiki">
  [ancient src]
 </a>
 mentions "better BiDI support". Is this related to some libass extension I'm not aware of,
-has the better BiDI support since been dropped for VSFilter compat at the expense of BiDi, or is there some actuual deliberate difference ?
+has the better BiDI support since been dropped for VSFilter compat at the expense of BiDi, or is there some actual deliberate difference ?
 
 ## Low Prio
 These incompatibilities are low priority and thus unlikely to change, but they **might** change, so you should not rely on libass' current behaviour here. *(Bu the differences shouldn't be very important for typesets anyway)*
@@ -108,8 +108,15 @@ These incompatibilities are low priority and thus unlikely to change, but they *
 </dl>
 
 **[RFC]:**
-There's also the `Collision` header,
-but I'm not sure if it is actually supported by any *VSFilter or an SSA-thing
+There's also the `Collision` header, that's being parsed by VSFilter
+`"$Guliverkli2"/src/subtitels/STS.cpp:1369`
+(but apparently doesn't do anything? ``)  
+and  
+VSFilter supports a `4.00++` Script Version, not supported by libass,
+see: `"$Guliverkli2"/src/subtitels/STS.cpp:1367`  
+which seems to add a separate `margin_bottom` and some `relativeTo` property
+to the Style. (Not sure what `relativeTo` is supposed to do)
+
 
 
 ## Inter-VSFilter Compatibility issue
