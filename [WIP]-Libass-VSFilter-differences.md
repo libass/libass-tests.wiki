@@ -72,8 +72,8 @@ So you can rely on the current behaviour of libass to remain the default *(it's 
 <a href="https://code.google.com/archive/p/libass/wikis/IssuesAndDifferences.wiki">
  [ancient src]
 </a>
-mentions "better BiDI support". Is this related to some libass extension I'm not aware of,
-has the better BiDI support since been dropped for VSFilter compat at the expense of BiDi, or is there some actual deliberate difference ?
+mentions "better BiDi support". Is this related to some libass extension I'm not aware of,
+has the better BiDi support since been dropped for VSFilter compat at the expense of BiDi, or is there some actual deliberate difference ?
 
 ## Low Prio
 These incompatibilities are low priority and thus unlikely to change, but they **might** change, so you should not rely on libass' current behaviour here.<sup>[[1]](#ft1)</sup>
