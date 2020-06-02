@@ -1,6 +1,6 @@
 Just my guestimate which differences are deliberate or low prio, based on comments in issues I've read, is likely incomplete/wrong and may also be influenced by my own opinion on this.  
 DEFINITELY NOT an authoritative source for this !  
-Might be a useful starting point for writing a proper libass wiki page though
+Might be useful as a prototype for a proper libass wiki page though
 ---
 # Libass-VSFilter Differences
 
@@ -76,7 +76,7 @@ mentions "better BiDI support". Is this related to some libass extension I'm not
 has the better BiDI support since been dropped for VSFilter compat at the expense of BiDi, or is there some actual deliberate difference ?
 
 ## Low Prio
-These incompatibilities are low priority and thus unlikely to change, but they **might** change, so you should not rely on libass' current behaviour here. *(Bu the differences shouldn't be very important for typesets anyway)*
+These incompatibilities are low priority and thus unlikely to change, but they **might** change, so you should not rely on libass' current behaviour here.<sup>[[1]](#ft1)</sup>
 
 <dl>
  <dt>Automatic Linebreaking and WrapStyle</dt>
@@ -132,7 +132,7 @@ In case of inter-VSFilter compatibility issues libass mostly follows Guliverkli2
 
 ---
 
-<b name="ft1">1</b>: which practically speaking means they  are unlikely to be resolved unless someone sends in a patch. These differences shouldn't be very important for typesetting and/or minor though. [↩](#f1)
+<b name="ft1">1</b>: Practically speaking this means they are unlikely to be changed unless someone sends in a patch. These differences shouldn't be very important for typesetting and/or only scarcely used though. [↩](#f1)
 
 <b name="ft2">2</b>:  Usually I'm in favour of compatibility, as better compatibility usually
        means less broken scripts, even if VSFilter's behaviour is not the most intuitive.
