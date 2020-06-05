@@ -1,6 +1,5 @@
 Just my guestimate which differences are deliberate or low prio, based on comments in issues I've read, is likely incomplete/wrong and may also be influenced by my own opinion on this.  
 DEFINITELY NOT an authoritative source for this !  
-Might be useful as a prototype for a proper libass wiki page though
 ---
 # Libass-VSFilter Differences
 
@@ -62,7 +61,7 @@ So you can rely on the current behaviour of libass to remain the default *(it's 
    <dd>
       Earlier comments suggest that libass will eventually emulate VSFilter on this.
       I am however concerned <i>(but have no data to back it up)</i>, that emulating
-      VSFilter may end up break <b>more</b> files than are being unbroken.
+      VSFilter on this by default, may end up break <b>more</b> files than are being unbroken.
       <sup name="f2"><a href="#ft2">[2]</a></sup>
       <br/>
       (<a href="https://github.com/libass/libass/issues/141">[src]</a>)
@@ -136,34 +135,45 @@ In case of inter-VSFilter compatibility issues libass mostly follows Guliverkli2
 
 <b name="ft1">1</b>: Practically speaking this means they are unlikely to be changed unless someone sends in a patch. These differences shouldn't be very important for typesetting and/or only scarcely used though. [↩](#f1)
 
-<b name="ft2">2</b>:  Usually I'm in favour of compatibility, as better compatibility usually
-       means less broken scripts, even if VSFilter's behaviour is not the most intuitive.
-       *(Though depending on how weird VSF's behaviour is, I may prefer to have an header to opt-out of it)*  
-       But **(short version)**
-       imho emulating VSFilter's shadow rotation at this point of time may do more harm than good.
-       Thus, while unfortunate that it breaks some compatibility, I'd prefer libass to
-       either not emulate it, or better yet - make the emulation opt-in.  
-       **(long version)**
-       My pro-compat alignment changes however, if either 
-       emulating VSF would be a huge detriment to typesetting *(eg the borderwidth+transform thing)*
-       or
-       I have reason to believe, that ""fixing"" the issue, will
-       break *more* scripts than are being "unbroken" by emulating VSFilter.
-       This can happen when either: <ul><li>
-         VSF's behaviour is seemingly unpredictable and so quirky
-       I can't imagine any reasonable author, creating a script with VSF, would use it
-       *(this would have been the case with xy-VSF BorderStyle=3 cache bug, hadn't it been a bug)*
-       </li><li>
-         The libass-VSFilter difference isn't immediately obvious in daily cases,
-       the libass bug has persisted for a long time and there isn't yet a header to toggle it on/off.
-       </li></ul>
-       In case of the shadow rotation it is the latter.
-       With new scripts being created mostly with libass instead of VSF for the last couple of years
-       *(at least to my experience)*,
-       I'm afraid it's very likely those assume libass' current behaviour without realising it is
-       technically a bug and would get broken when libass starts to emulate VSFilter on shadow rotations.  
-       Not that my opinion matters in the decision, but I wanted to give an argument as for why this might
-       not necessarily be a good idea. 
+<b name="ft2">2</b>:
+As I noted once before, I'm usually inclined to go for VSFilter-compatibility.
+This is however not motivated by dogmatically accepting all VSFilter quirks,
+but rather by wanting to preserve backwards compatibility while minimising
+the amount of broken scripts (not by fault of the author).
+A fragmented interpretation of ASS leads to more broken scripts
+and *VSFilters have been the norm for ASS behaviour for the longest time.
+Thus emulating VSFilter is often the way to go.
+<br/>
+I'm making an exception on this, if soft-breaking relatively few scripts
+can yield substantial benefits in typesets or other uses
+(eg the Border+transform thing or being able to output '{')
+
+
+Now in case of rotations and shadow, this incompatibility has been present for
+many years. Also since 2014, at least in my experience, the majority of sub authors
+has shifted from authoring and testing with VSFilter to libass.
+Scripts created in the last few years are more likely to rely on libass' behaviour
+than VSFilter's  and unlike with SBAS there was no header
+to declare one's intentions or make it portable.
+<br/>
+Simultaneously VSFilter's behaviour here strikes me as so unintuitive and non-obvious,
+that I have a hard time to imagine more than relatively few authors to intentionally,
+rely on this
+(unintentionally there may be some offsets by a few pixels with small \shad values).
+<br/>
+Putting this together leads me to believe, that emulating VSFilter on this
+at this point of time may do more harm to good
+<i>(this would be different if VSFilter were still dominant)</i>
+.
+To me it thus seems like unfortunately some fragmentation on this cannot be avoided,
+and that introducing a header to toggle between "sane" rotations and "VSFilter rotations",
+defaulting to "sane" rotations, is the best route to make the most scripts work as intended.
+<i>(Are playback-time header overrides possible?)</i>
+
+
+
+Anyway, I have voiced my opinion on this, but the decision is not mine to make.
+So that's all from me on this topic.
  [↩](#f2)  
 <br/><br/>
 <b name="ft3">3</b>: 01.06.2020 (DD.MM.YYYY) [↩](#f3)
