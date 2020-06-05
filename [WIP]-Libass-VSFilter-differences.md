@@ -17,8 +17,8 @@ Take a look at the <a href="https://github.com/libass/libass/issues?q=is%3Aissue
 If you are seeing a difference not yet reported, please consider doing so.
 
 ## Deliberate
-These incompatabilities are deliberate and won't be changed in libass. Although an incompatability, emulating VSFilter will likely do more harm than good in these cases.  
-**In case** libass does get a way to emulate VSFilter on this in the future after all, the behaviour will be guarded behind some header or similar and require explicit enabling.
+These changes from *VSFilter are deliberate and won't be changed in libass. Although still an incompatibility, emulating *VSFilter in theses cases will likely do more harm than good.  
+**In case** libass should get a way to emulate VSFilter on this in the future after all, the behaviour will be guarded behind some header or similar and require explicit enabling.
 So you can rely on the current behaviour of libass to remain the default *(it's still an incompatibility, so keep it in mind when writing portable scripts)*
 
 <dl>
@@ -32,7 +32,7 @@ So you can rely on the current behaviour of libass to remain the default *(it's 
  <dt>Borderwidth and transforms</dt>
   <dd>
      VSFilter's border widths are unaffected by transforms.
-     This is usually undesireable for typesets and doesn't look good,
+     This is usually undesirable for typesets and doesn't matter otherwise,
      which is why libass will not reproduce VSFilter's behaviour in that case.
      <a href="https://github.com/libass/libass/issues/302#issuecomment-372136382">
          (see here for example)
@@ -60,9 +60,11 @@ So you can rely on the current behaviour of libass to remain the default *(it's 
   </dd>
   <dt style=""><s>VSFilter's shadow rotation shenanigans</s></dt>
    <dd>
-      I wish this would also be listed here,
-      <sup name="f2"><a href="#ft2">[2]</a></sup> ,
-      but that's probably not happening <br/>
+      Earlier comments suggest that libass will eventually emulate VSFilter on this.
+      I am however concerned <i>(but have no data to back it up)</i>, that emulating
+      VSFilter may end up break <b>more</b> files than are being unbroken.
+      <sup name="f2"><a href="#ft2">[2]</a></sup>
+      <br/>
       (<a href="https://github.com/libass/libass/issues/141">[src]</a>)
    </dd>
 </dl>
