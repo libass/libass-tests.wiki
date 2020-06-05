@@ -125,9 +125,8 @@ and also some `relativeTo` property to the Style lines.
 In case of inter-VSFilter compatibility issues libass mostly follows Guliverkli2-VSFilter. **(RFC:** is this correct?)
 - MPC-HC
   - BorderStyle=3 is scaled differently in MPC-HC then in libass' and other VSFilters.
-    If script and playback resolution don't match up the border might appear to have different widths.
   - BorderStyle=3 and `\bord0` does not display any box in libass and other VSFilters,
-    but draws a bounding box exactly around the text width in MPC-HC.
+    but draws a minimal bounding box in MPC-HC.
 
 
 
