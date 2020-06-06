@@ -13,7 +13,7 @@ Other differences not listed here on this page, and which are not related to
 <a href="https://github.com/libass/libass/wiki/Libass'-ASS-Extensions">libass' ASS extensions</a>,
 are likely a bug and should be fixed eventually.
 Take a look at the <a href="https://github.com/libass/libass/issues?q=is%3Aissue+is%3Aopen+label%3Acompatibility">issue tracker</a> to get a list of them.
-If you are seeing a difference not yet reported, please consider doing so.
+If you are seeing a difference not listed here and not yet reported, please consider doing so.
 
 ## Deliberate
 These changes from *VSFilter are deliberate and won't be changed in libass. Although still an incompatibility, emulating *VSFilter in theses cases will likely do more harm than good.  
