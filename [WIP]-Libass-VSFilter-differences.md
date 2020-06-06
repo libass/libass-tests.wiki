@@ -83,11 +83,12 @@ These incompatibilities are low priority and thus unlikely to change, but they *
  <dt>Automatic Linebreaking and WrapStyle</dt>
   <dd>
     Auto liebreak produces slightly different results in libass and VSFilter.
-   Note that typesets should not rely on automatic linebreaks and use `\N` anyway,
+   Note that typesets should not rely on automatic linebreaks and use <code>\N</code> anyway,
    so this is unlikely to cause any problems and some even prefer libass' line breaking results.
    <a href="https://github.com/libass/libass/issues/238#issue-172330263">[src]</a>
    <br/>
-   Also libass doesn't implement `WrapStyle` modes `0` and `3` as per "spec", but tries to
+   Also libass doesn't implement <code>WrapStyle</code> modes <code>0</code>
+   and <code>3</code> as per "spec", but tries to
    equalise the line length across all lines  
    (comments in code and
      <a href="https://code.google.com/archive/p/libass/wikis/IssuesAndDifferences.wiki">
