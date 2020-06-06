@@ -168,12 +168,11 @@ at this point of time may do more harm to good
 To me it thus seems like unfortunately some fragmentation on this cannot be avoided,
 and that introducing a header to toggle between "sane" rotations and "VSFilter rotations",
 defaulting to "sane" rotations, is the best route to make the most scripts work as intended.
-<i>(Are playback-time header overrides possible?)</i>
+<i>(Are playback-time header overrides already possible?)</i>
 
 
 
-Anyway, I have voiced my opinion on this, but the decision is not mine to make.
-So that's all from me on this topic.
+Anyway, that's just my opinion on this and it might be skewed by non-representative experience, so feel free to ignore.
  [↩](#f2)  
 <br/><br/>
 <b name="ft3">3</b>: 01.06.2020 (DD.MM.YYYY) [↩](#f3)
