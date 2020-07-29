@@ -1,5 +1,4 @@
-Just my guestimate which differences are deliberate or low prio, based on comments in issues I've read, is likely incomplete/wrong and may also be influenced by my own opinion on this.  
-DEFINITELY NOT an authoritative source for this !  
+Best effort guess meant as a starting point for an official libass doc on this. Not an authoritative source.
 ---
 # Libass-VSFilter Differences
 
@@ -9,6 +8,8 @@ A few of them deliberate, some are result of
 others just very low priority<sup name="f1">[[1]](#ft1)</sup>
 and sometimes even the VSFilter variants are not doing the same thing.
 
+This list is meant to give subtitle authors (and API-users) an idea of what future changes should be anticipated and which VSFilter-incompatibilities can be considered "features" rather than bugs and will stay.
+
 Other differences not listed here on this page, and which are not related to
 <a href="https://github.com/libass/libass/wiki/Libass'-ASS-Extensions">libass' ASS extensions</a>,
 are likely a bug and should be fixed eventually.
@@ -16,7 +17,7 @@ Take a look at the <a href="https://github.com/libass/libass/issues?q=is%3Aissue
 If you are seeing a difference not listed here and not yet reported, please consider doing so.
 
 ## Deliberate
-These changes from *VSFilter are deliberate and won't be changed in libass. Although still an incompatibility, emulating *VSFilter in theses cases will likely do more harm than good.  
+These changes from *VSFilter are deliberate and won't be changed in libass. Although still an incompatibility, emulating *VSFilter in these cases will likely do more harm than good.  
 **In case** libass should get a way to emulate VSFilter on this in the future after all, the behaviour will be guarded behind some header or similar and require explicit enabling.
 So you can rely on the current behaviour of libass to remain the default *(it's still an incompatibility, so keep it in mind when writing portable scripts)*
 
@@ -73,7 +74,7 @@ These incompatibilities are low priority and thus unlikely to change, but they *
 <dl>
  <dt>Automatic Linebreaking and WrapStyle</dt>
   <dd>
-    Auto liebreak produces slightly different results in libass and VSFilter.
+    Auto linebreak produces slightly different results in libass and VSFilter.
    Note that typesets should not rely on automatic linebreaks and use <code>\N</code> anyway,
    so this is unlikely to cause any problems and some even prefer libass' line breaking results.
    <a href="https://github.com/libass/libass/issues/238#issue-172330263">[src]</a>
@@ -96,7 +97,7 @@ These incompatibilities are low priority and thus unlikely to change, but they *
     <a href="https://code.google.com/archive/p/libass/wikis/IssuesAndDifferences.wiki">
       [ancient src]
     </a>
-    and current<sup name="f2"><a href="#ft2">[3]</a></sup> source code)
+    and current<sup name="f2"><a href="#ft2">[2]</a></sup> source code)
   </dd>
 </dl>
 
@@ -114,16 +115,19 @@ and also some `relativeTo` property to the Style lines.
 
 
 ## Inter-VSFilter Compatibility issue
-In case of inter-VSFilter compatibility issues libass mostly follows Guliverkli2-VSFilter. **(RFC:** is this correct?)
+In case of inter-VSFilter compatibility issues libass mostly follows xy-VSFilter or Guliverkli2-VSFilter. (**RFC:** is this correct?)
 - MPC-HC
   - BorderStyle=3 is scaled differently in MPC-HC then in libass' and other VSFilters.
   - BorderStyle=3 and `\bord0` does not display any box in libass and other VSFilters,
     but draws a minimal bounding box in MPC-HC.
 
+- Guliverkli and MPC-HC
+  - support for fractional values for eg font sizes was not present in original VSFilter or Guliverkli2,
+     but was added in many renderers — except MPC-HC. [[src]](https://github.com/libass/libass/issues/420#issuecomment-665310168)
 
 
 ---
 
 <b name="ft1">1</b>: Practically speaking this means they are unlikely to be changed unless someone sends in a patch. These differences shouldn't be very important for typesetting and/or only scarcely used though. [↩](#f1)
 
-<b name="ft2">2</b>: 01.06.2020 (DD.MM.YYYY) [↩](#f2)
+<b name="ft2">2</b>: 01.06.2020 [↩](#f2)
