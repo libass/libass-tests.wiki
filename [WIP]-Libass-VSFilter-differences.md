@@ -16,7 +16,7 @@ are likely a bug and should be fixed eventually.
 Take a look at the <a href="https://github.com/libass/libass/issues?q=is%3Aissue+is%3Aopen+label%3Acompatibility">issue tracker</a> to get a list of them.
 If you are seeing a difference not listed here and not yet reported, please consider doing so.
 
-## Deliberate
+## Deliberate or Cannot be changed
 These changes from *VSFilter are deliberate and won't be changed in libass. Although still an incompatibility, emulating *VSFilter in these cases will likely do more harm than good.  
 **In case** libass should get a way to emulate VSFilter on this in the future after all, the behaviour will be guarded behind some header or similar and require explicit enabling.
 So you can rely on the current behaviour of libass to remain the default *(it's still an incompatibility, so keep it in mind when writing portable scripts)*
@@ -58,18 +58,22 @@ So you can rely on the current behaviour of libass to remain the default *(it's 
         and matches typical properties of ffmpeg generated files.
       </li>
   </dd>
+  <dt>Windows Version and Regional Settings</dt>
+  <dd>
+    Some of VSFilters behaviours, like font selection or some bidi and rtl-charateristics
+    are influenced by Windows' regional setting and sometimes the version of Windows
+    <b>even for the very same VSFilter version</b>.
+    The regional setting will not be emulated by libass and in case of differences between
+    Windows versions libass may select any version depending on criteria like current and historic
+    prevelance, usefulness or anything else.
+    (<a href="https://github.com/libass/libass/issues/374#issuecomment-792355405">eg here for version difference</a>)
+  </dd>
 </dl>
     
 
-**[RFC]:** Furthermore 
-<a href="https://code.google.com/archive/p/libass/wikis/IssuesAndDifferences.wiki">
- [ancient src]
-</a>
-mentions "better BiDi support". Is this related to some libass extension I'm not aware of,
-has the better BiDi support since been dropped for VSFilter compat at the expense of BiDi, or is there some actual deliberate difference ?
-
 ## Low Prio
-These incompatibilities are low priority and thus unlikely to change, but they **might** change, so you should not rely on libass' current behaviour here.<sup>[[1]](#ft1)</sup>
+These incompatibilities are low priority and thus unlikely to change soon, but they are still incompatibilities and **might** change,
+so you must not rely on libass' current behaviour here. This list is merely to inform sub-authors about it and help them to avoid accidentally relying on any of this.
 
 <dl>
  <dt>Automatic Linebreaking and WrapStyle</dt>
@@ -125,9 +129,25 @@ In case of inter-VSFilter compatibility issues libass mostly follows xy-VSFilter
   - support for fractional values for eg font sizes was not present in original VSFilter or Guliverkli2,
      but was added in many renderers — except MPC-HC. [[src]](https://github.com/libass/libass/issues/420#issuecomment-665310168)
 
+- The aforementioned differences caused by Windows version and the regional setting
+  - Not really a differnce between differnt *VSFilters* per se, but still a difference you can encounter between specific *installations* of (possibly identical) VSFilters.
+
+- Nested Parantheses
+  - Original VSFilter does not parse nested parantheses so in
+    `\t(1,500,\1c(&HFFAA03)\fsc500)` the scaling is not part of the `t`-tag!
+    VSFilterMod (which only  targets hardsubs anyway) and for a few releases also xy-SubFilter did change this to parse nested parantheses.
+    However, this is causes problems with existing subs, therefore most VSFilters and libass do **not** parse nested parantheses.
+    If you want to be compatible with either variant you must balance your parantheses and the first closing paranthesis must only be followed by other closing parantheses until they are balanced again.
+
+
+## Historic
+In <a href="https://code.google.com/archive/p/libass/wikis/IssuesAndDifferences.wiki">the past</a> libass aimed to provide
+"better BiDi support" *(as in more sensible and following Unicode spec)* by default.
+However this proved to cause too many issues as it's incompatible and prevents authors from creating subs, that work equally
+well in VSF and libass. Therefore the default will <a href="https://github.com/libass/libass/pull/441">now</a> be changed,
+but it will be possible for sub-authors to **opt-in** the "better BiDi" support, explicitly waiving VSFilter-compatibility.
+(TBD: this may either be merged into the existing `Encoding: -1` extension or get a new header field)
 
 ---
-
-<b name="ft1">1</b>: Practically speaking this means they are unlikely to be changed unless someone sends in a patch. These differences shouldn't be very important for typesetting and/or only scarcely used though. [↩](#f1)
 
 <b name="ft2">2</b>: 01.06.2020 [↩](#f2)
