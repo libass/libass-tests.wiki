@@ -121,7 +121,7 @@ and also some `relativeTo` property to the Style lines.
 ## Inter-VSFilter Compatibility issue
 In case of inter-VSFilter compatibility issues libass mostly follows xy-VSFilter or Guliverkli2-VSFilter. (**RFC:** is this correct?)
 - MPC-HC
-  - BorderStyle=3 is scaled differently in MPC-HC then in libass' and other VSFilters.
+  - BorderStyle=3 is scaled differently in MPC-HC than in libass' and other VSFilters.
   - BorderStyle=3 and `\bord0` does not display any box in libass and other VSFilters,
     but draws a minimal bounding box in MPC-HC.
 
@@ -130,9 +130,9 @@ In case of inter-VSFilter compatibility issues libass mostly follows xy-VSFilter
      but was added in many renderers — except MPC-HC. [[src]](https://github.com/libass/libass/issues/420#issuecomment-665310168)
 
 - The aforementioned differences caused by Windows version and the regional setting
-  - Not really a differnce between differnt *VSFilters* per se, but still a difference you can encounter between specific *installations* of (possibly identical) VSFilters.
+  - Not really a difference between differnt *VSFilters* per se, but still a difference you can encounter between specific *installations* of (possibly identical) VSFilters.
 
-- Nested Parantheses
+- Nested Parentheses
   - Original VSFilter does not parse nested parantheses so in
     `\t(1,500,\1c(&HFFAA03)\fsc500)` the scaling is not part of the `t`-tag!
     VSFilterMod (which only  targets hardsubs anyway) and for a few releases also xy-SubFilter did change this to parse nested parantheses.
