@@ -124,6 +124,7 @@ In case of inter-VSFilter compatibility issues libass mostly follows xy-VSFilter
   - BorderStyle=3 is scaled differently in MPC-HC than in libass' and other VSFilters.
   - BorderStyle=3 and `\bord0` does not display any box in libass and other VSFilters,
     but draws a minimal bounding box in MPC-HC.
+  - It behaves different with regards to 3D-rotations and borders with SBAS=no if the subtitles `PlayRes` does not match the video resolution [**TODO**: be more specific]
 
 - Guliverkli and MPC-HC
   - support for fractional values for eg font sizes was not present in original VSFilter or Guliverkli2,
