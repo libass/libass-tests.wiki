@@ -120,15 +120,19 @@ and also some `relativeTo` property to the Style lines.
 
 ## Inter-VSFilter Compatibility issue
 In case of inter-VSFilter compatibility issues libass mostly follows xy-VSFilter or Guliverkli2-VSFilter. (**RFC:** is this correct?)
-- MPC-HC
+- MPC-HC ISR
   - BorderStyle=3 is scaled differently in MPC-HC than in libass' and other VSFilters.
   - BorderStyle=3 and `\bord0` does not display any box in libass and other VSFilters,
     but draws a minimal bounding box in MPC-HC.
   - It behaves different with regards to 3D-rotations and borders with SBAS=no if the subtitles `PlayRes` does not match the video resolution [**TODO**: be more specific]
+  - The meaning of `YCbCr Matrix: None` and no `YCbCr Matrix` header at all are swapped compared to libass and xy-SubFilter.
 
 - Guliverkli and MPC-HC
   - support for fractional values for eg font sizes was not present in original VSFilter or Guliverkli2,
      but was added in many renderers — except MPC-HC. [[src]](https://github.com/libass/libass/issues/420#issuecomment-665310168)
+
+- xy-VSFilter
+  - Unlike xy-SubFilter, xy-VSF does not know the actual video colourspace and guesses based on resolution for `YCbCr Matrix: None`
 
 - The aforementioned differences caused by Windows version and the regional setting
   - Not really a difference between differnt *VSFilters* per se, but still a difference you can encounter between specific *installations* of (possibly identical) VSFilters.
