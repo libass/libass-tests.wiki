@@ -1,11 +1,9 @@
-Best effort guess meant as a starting point for an official libass doc on this. Not an authoritative source.
----
 # Libass-VSFilter Differences
 
 Though libass generally aims at compatibility with (Guliverkli2) VSFilter, there are still some differences.
 A few of them deliberate, some are result of
 <a href="https://github.com/libass/libass/wiki/Libass'-ASS-Extensions">libass' ASS extensions</a>,
-others just very low priority<sup name="f1">[[1]](#ft1)</sup>
+for others just no one found time to fix it yet or fixing it is difficult
 and sometimes even the VSFilter variants are not doing the same thing.
 
 This list is meant to give subtitle authors (and API-users) an idea of what future changes should be anticipated and which VSFilter-incompatibilities can be considered "features" rather than bugs and will stay.
@@ -17,16 +15,18 @@ Take a look at the <a href="https://github.com/libass/libass/issues?q=is%3Aissue
 If you are seeing a difference not listed here and not yet reported, please consider doing so.
 
 ## Deliberate or Cannot be changed
-These changes from *VSFilter are deliberate and won't be changed in libass. Although still an incompatibility, emulating *VSFilter in these cases will likely do more harm than good.  
-**In case** libass should get a way to emulate VSFilter on this in the future after all, the behaviour will be guarded behind some header or similar and require explicit enabling.
-So you can rely on the current behaviour of libass to remain the default *(it's still an incompatibility, so keep it in mind when writing portable scripts)*
+These changes from \*VSFilter are deliberate and won't be changed in libass. 
+Although still an incompatibility, emulating \*VSFilter in these cases will 
+likely do more harm than good.  
+So you can probably rely on the current behaviour of libass to remain the default
+*(it's still an incompatibility, so keep it in mind when writing portable scripts)*
 
 <dl>
  <dt>VSFilter parses some HTML tags</dt>
   <dd>
      libass will not
      <a href="https://code.google.com/archive/p/libass/issues/18">
-       [old src]
+       [ref]
      </a>
   </dd>
  <dt>Borderwidth and transforms</dt>
@@ -71,9 +71,14 @@ So you can rely on the current behaviour of libass to remain the default *(it's 
 </dl>
     
 
-## Low Prio
-These incompatibilities are low priority and thus unlikely to change soon, but they are still incompatibilities and **might** change,
-so you must not rely on libass' current behaviour here. This list is merely to inform sub-authors about it and help them to avoid accidentally relying on any of this.
+## Longstanding Issues
+These incompatibilities are known for a long time, but they are
+either low prio or we didn't have the time to fix them yet.
+They are still incopatibilities though and you must not rely
+on the current behaviour as it may change to match VSFilter at any time.
+
+They are listed here merely for informational purposes
+to avoid accidental reliance on the current state.
 
 <dl>
  <dt>Automatic Linebreaking and WrapStyle</dt>
@@ -81,14 +86,14 @@ so you must not rely on libass' current behaviour here. This list is merely to i
     Auto linebreak produces slightly different results in libass and VSFilter.
    Note that typesets should not rely on automatic linebreaks and use <code>\N</code> anyway,
    so this is unlikely to cause any problems and some even prefer libass' line breaking results.
-   <a href="https://github.com/libass/libass/issues/238#issue-172330263">[src]</a>
+   <a href="https://github.com/libass/libass/issues/238#issue-172330263">[ref]</a>
    <br/>
    Also libass doesn't implement <code>WrapStyle</code> modes <code>0</code>
    and <code>3</code> as per "spec", but tries to
    equalise the line length across all lines  
    (comments in code and
      <a href="https://code.google.com/archive/p/libass/wikis/IssuesAndDifferences.wiki">
-       [ancient src]
+       [ref]
      </a>)
   </dd>
  <dt>fadeaway{width,height}</dt>
@@ -103,19 +108,25 @@ so you must not rely on libass' current behaviour here. This list is merely to i
     </a>
     and current<sup name="f2"><a href="#ft2">[2]</a></sup> source code)
   </dd>
+ <dt>Collision header</dt>
+  <dd>
+    There's also the `Collision` header, that's being parsed by VSFilter
+    (see: `"$Guliverkli2"/src/subtitels/STS.cpp:1369`) but not libass.
+    However, it appears like even VSFilter doesn't do anything with the value 
+    after parsing (`src/subtitles/RTS.cpp:1131`).
+  </dd>
+<dt>v4.00++</dt>
+  <dd>
+    VSFilter supports a `4.00++` Script Version, not supported by libass,
+    see: `"$Guliverkli2"/src/subtitels/STS.cpp:1367`  
+    which splits the vertical margin into separate properties
+    for top and bottom and adds a `relativeTo` property.<br/>
+    The latter appears to be implemented inconsistent between guliverkli, 
+    guliverkli2 and xy-VSFIlter and it isn't clear what it was supposed to do.
+    Also libass parses format lines, but so far we couldn't acquire a 
+    genuine v4.00++ sampleto determine the canonical format field names.
+  </dd>
 </dl>
-
-**[RFC]:**
-There's also the `Collision` header, that's being parsed by VSFilter
-`"$Guliverkli2"/src/subtitels/STS.cpp:1369`
-(but apparently doesn't do anything `src/subtitles/RTS.cpp:1131`? so not a libass-VSFilter incompatibilty after all ... )  
-and  
-VSFilter supports a `4.00++` Script Version, not supported by libass,
-see: `"$Guliverkli2"/src/subtitels/STS.cpp:1367`  
-which seems to add a separate `margin_bottom` property to Style and Event lines
-and also some `relativeTo` property to the Style lines.
-(Not sure what `relativeTo` is supposed to do)
-
 
 
 ## Inter-VSFilter Compatibility issue
@@ -124,15 +135,17 @@ In case of inter-VSFilter compatibility issues libass mostly follows xy-VSFilter
   - BorderStyle=3 is scaled differently in MPC-HC than in libass' and other VSFilters.
   - BorderStyle=3 and `\bord0` does not display any box in libass and other VSFilters,
     but draws a minimal bounding box in MPC-HC.
-  - It behaves different with regards to 3D-rotations and borders with SBAS=no if the subtitles `PlayRes` does not match the video resolution [**TODO**: be more specific]
+  - It behaves different with regards to 3D-rotations, blur, and with SBAS=no
+    borders and shadows if the subtitle’s `PlayRes` does not match the video resolution
   - The meaning of `YCbCr Matrix: None` and no `YCbCr Matrix` header at all are swapped compared to libass and xy-SubFilter.
 
 - Guliverkli and MPC-HC
   - support for fractional values for eg font sizes was not present in original VSFilter or Guliverkli2,
-     but was added in many renderers — except MPC-HC. [[src]](https://github.com/libass/libass/issues/420#issuecomment-665310168)
+     but was added in many renderers — except MPC-HC. [[ref]](https://github.com/libass/libass/issues/420#issuecomment-665310168)
 
 - xy-VSFilter
-  - Unlike xy-SubFilter, xy-VSF does not know the actual video colourspace and guesses based on resolution for `YCbCr Matrix: None`
+  - Unlike xy-SubFilter, xy-VSFilter does not know the actual video colourspace 
+    and guesses based on resolution for `YCbCr Matrix: None`
 
 - The aforementioned differences caused by Windows version and the regional setting
   - Not really a difference between differnt *VSFilters* per se, but still a difference you can encounter between specific *installations* of (possibly identical) VSFilters.
@@ -145,13 +158,18 @@ In case of inter-VSFilter compatibility issues libass mostly follows xy-VSFilter
     If you want to be compatible with either variant you must balance your parantheses and the first closing paranthesis must only be followed by other closing parantheses until they are balanced again.
 
 
-## Historic
-In <a href="https://code.google.com/archive/p/libass/wikis/IssuesAndDifferences.wiki">the past</a> libass aimed to provide
-"better BiDi support" *(as in more sensible and following Unicode spec)* by default.
-However this proved to cause too many issues as it's incompatible and prevents authors from creating subs, that work equally
-well in VSF and libass. Therefore the default will <a href="https://github.com/libass/libass/pull/441">now</a> be changed,
-but it will be possible for sub-authors to **opt-in** the "better BiDi" support, explicitly waiving VSFilter-compatibility.
-(TBD: this may either be merged into the existing `Encoding: -1` extension or get a new header field)
+## Notable Historic Differences
+In <a 
+href="https://code.google.com/archive/p/libass/wikis/IssuesAndDifferences.wiki">the 
+past</a> libass used for a long time to treat BiDi more like would be expected 
+by regular text renderig software. However, this was problematic as it is not 
+compatible with VSFilter and so caused many issues for sub authors.
+Since <a href="https://github.com/libass/libass/pull/441">0.16.0</a>,
+libass now emulates VSFilter behaviour by default and the old behaviour
+is retained in the libass-specific `Encoding: -1` extension.  
+If some old file using TRL or BiDI has a messed up word orderin both VSFIlters 
+and modern libass, changing the encoding to `-1` may potentially improve the 
+rendering.
 
 ---
 
