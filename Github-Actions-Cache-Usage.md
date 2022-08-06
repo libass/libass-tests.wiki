@@ -13,6 +13,7 @@ curl -H "Accept: application/vnd.github+json" https://api.github.com/repos/libas
 
 
 Full cache API docs [here](https://docs.github.com/en/rest/actions/cache), the above don’t need an access token.
+
 At the time of writing the limit per repo is 10GB, but keep in mind that caches are not (always) shared between branches and when one cache key changes during an upgrade, temporarily both the old and new key's data will count towards the limit *(until the old key eventually gets deleted)*. If during an upgrade the limit is exceeded, the old key may not be the first choice for deletion yet.
 
 The information also shows that `msys2/setup-msys2` will create a cache entry even with `update: false`, but the cache is tiny with less than 200 bytes.
