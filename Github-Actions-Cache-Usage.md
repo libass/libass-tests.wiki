@@ -3,7 +3,7 @@ only documentation on API-endpoints about it. So for future reference, here it i
 
 Check total cache usage:
 ```sh
-curl -H "Accept: application/vnd.github+json" https://api.github.com/orgs/libass/actions/cache/usage
+curl -H "Accept: application/vnd.github+json" https://api.github.com/repos/libass/libass-tests/actions/cache/usage
 ```
 
 List all kept cache keys and their data’s size individually:
