@@ -1,5 +1,8 @@
-I couldn't find any indication of how much **cache** storage is used by an repo,
-only documentation on API-endpoints about it. So for future reference, here it is:
+Since around November 2022 GitHub has a [Caches](https://github.com/libass/libass-tests/actions/caches) page
+in the UI showing the individual caches by key and how much space they take up. The overall size is only
+shown (in a warning box) when approaching the limit though. This page also allows manually deleting individual caches.  
+~~I couldn’t find any indication of how much **cache** storage is used by an repo,
+only documentation on API-endpoints about it.~~ So for future reference, here it is:
 
 Check total cache usage:
 ```sh
